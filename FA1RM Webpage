@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sets &amp; Reps">
+<meta name="theme-color" content="#0a0b0d">
+<meta name="color-scheme" content="dark">
+<title>Sets &amp; Reps Finder</title>
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACcklEQVR4Xu3cTU7jMACA0YJYTcVduOGIG3KZ2bPoBomm46/pjxO9t8WoTut+sRI1L3+O7wc459XbwhKLA4uDTjlQDjrlQDnolAPloFMOlINOOVAOOuVAOeiUA+WgUw6Ug045UA465UA56JQD5aBTDpSDTjlQDjrlQDnolAPloFMOlINOOVAOOuVAOeiUA+Wge+v/MoV/fz9+z+P4+fXcyc05q6u9bO7x1mc/gJ+eskTmnNVK9hzsZc/x3y/o4TA05rbmnNV6ysFeysEjKQfKQaccKAedcqAcdMrBorluvO3sxtUFmzjSWRbHhSvQpz895XbaPWzoSJ1WmHtDutcbV79t60iVg7nLwZyUA+WgUw6Ug045UA465UA56JQD5aBTDpSDTjlQDjrlQDnolAPloFMOlINOOVAOOuVAOeiUg0V3fLz1yO9CuYk7PYJAObDnoFMOlINOOVAOOuVAOejueBFs3ODlsuPn1/jI8Vdfb3xW4yPXz2o9pxWcVuiUA+WgUw6Ug045UA465UA56JQD5aBTDpSDTjlQDjrlQDnolAPloFMOlINOOVAOOuVAOeiUg7nLMfK8s5Ex8xs5ipExj6EcLHqb5L05fV3O/gh9nm/STWzoSGdZHCc7WwcXbOJInVaYe0PKnJQD5aBTDpSDTjlQDjrlYC/lGLmwODLmtkZecWTMbJSDRVM83voKc96im3NWV9vq4uABnFbYy4aUR1IOlINOOVAOOuVAOeiUA+WgUw6Ug045UA465UA56JQD5aBTDpSDTjlQDjrlQDnolAPloFMOlINOOVAOOuVAOeiUA+WgUw6Ug045UA465UA56L4B9yNV8RbXqaQAAAAASUVORK5CYII=">
+<style>
+:root{
+  --bg:#0a0b0d; --card:#14161a; --card2:#1b1e24; --line:#272b33; --text:#eceef1; --muted:#8a919c; --dim:#5d636d;
+  --accent:#ff8a3d; --accent-soft:rgba(255,138,61,.14);
+  --t0:#5b6676; --t1:#e5484d; --t2:#e8c245; --t3:#3fb950; --t4:#b07cff;
+  --r:14px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text)}
+body{font:16px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
+  font-variant-numeric:tabular-nums;padding-bottom:calc(28px + env(safe-area-inset-bottom));
+  -webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:10;background:rgba(10,11,13,.92);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  padding:calc(10px + env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid var(--line)}
+.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:10px}
+.hero .lbl{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.hero .big{font-size:40px;font-weight:750;letter-spacing:-.02em;line-height:1}
+.hero .big small{font-size:16px;font-weight:600;color:var(--muted);margin-left:3px;letter-spacing:0}
+.hero .side{text-align:right;display:flex;flex-direction:column;gap:5px;align-items:flex-end}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;
+  padding:4px 9px;border-radius:999px;background:var(--card2);color:var(--text);white-space:nowrap}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:var(--dim)}
+.chip.muted{color:var(--muted)}
+.seg{display:grid;grid-template-columns:repeat(4,1fr) 40px;background:var(--card);border-radius:11px;padding:3px;gap:3px}
+.seg button{border:0;background:transparent;padding:8px 0;border-radius:8px;font-size:14px;font-weight:600;color:var(--muted)}
+.seg button.on{background:var(--card2);color:var(--text);box-shadow:0 1px 0 rgba(255,255,255,.04) inset}
+
+/* ---------- layout ---------- */
+main{padding:14px 12px 0;max-width:560px;margin:0 auto}
+.tab{display:none}.tab.on{display:block}
+.card{background:var(--card);border-radius:var(--r);padding:14px;margin-bottom:12px}
+.card h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 4px;font-weight:650}
+.card h3{font-size:19px;margin:0 0 4px;font-weight:700}
+.note{font-size:13px;color:var(--muted);margin:6px 0 0}
+.empty{color:var(--muted);font-size:15px;text-align:center;padding:22px 8px}
+
+/* ---------- set rows ---------- */
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:2px 2px 8px}
+.sec h2{margin:0}
+.setrow{display:grid;grid-template-columns:34px 1fr 14px 74px 92px;align-items:center;gap:8px;
+  padding:8px 0;border-top:1px solid var(--line)}
+.setrow:first-of-type{border-top:0}
+.tag{font-size:13px;font-weight:700;color:var(--muted);text-align:center;background:var(--card2);border-radius:7px;padding:5px 0}
+.tag.w{color:var(--accent);background:var(--accent-soft)}
+.x{color:var(--dim);text-align:center;font-size:15px}
+.field{position:relative}
+.field input{width:100%;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);
+  padding:0 34px 0 12px;font-size:18px;font-weight:600;outline:none;-webkit-appearance:none;appearance:none}
+.field.r input{padding-right:12px}
+.field input:focus{border-color:var(--accent)}
+.field .u{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--dim);pointer-events:none}
+.field.r .u{display:none}
+.rowout{text-align:right;line-height:1.15}
+.rowout b{display:block;font-size:16px}
+.rowout b small{font-size:11px;color:var(--muted);font-weight:600}
+.rowout span{font-size:12px;color:var(--muted)}
+.rowout.off b{color:var(--dim);font-weight:500}
+.btn{border:1px solid var(--line);background:var(--card2);border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600}
+.btn.warn{color:var(--t1);border-color:rgba(229,72,77,.5)}
+
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{background:var(--card2);border-radius:11px;padding:10px 12px}
+.stat .k{font-size:12px;color:var(--muted)}
+.stat .v{font-size:22px;font-weight:700;margin-top:2px}
+.stat .v small{font-size:13px;color:var(--muted);font-weight:600;margin-left:2px}
+.stat.hl{background:var(--accent-soft)} .stat.hl .v{color:var(--accent)}
+
+.score{display:flex;align-items:center;gap:14px}
+.ring{--p:0;--c:var(--dim);width:92px;height:92px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:conic-gradient(var(--c) calc(var(--p)*1%),var(--card2) 0)}
+.ring>div{width:74px;height:74px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:22px;font-weight:750}
+.tiername{font-size:22px;font-weight:750}
+
+/* tier bars */
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.srow{padding:10px 0;border-top:1px solid var(--line)}
+.srow:first-of-type{border-top:0}
+.srow .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.srow .top b{font-size:15px}
+.srow .top .fa{font-size:15px;font-weight:700}
+.srow .sub{font-size:12px;color:var(--muted);margin:3px 0 7px}
+.bar{position:relative;display:flex;height:10px;border-radius:5px;background:var(--card2);overflow:hidden}
+.bar span{height:100%}
+.bar .tick{position:absolute;top:0;bottom:0;width:1px;background:rgba(10,11,13,.9)}
+
+/* ---------- plan ---------- */
+.ctl{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+.ctl label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px;font-weight:600}
+.step{display:grid;grid-template-columns:34px 1fr 34px;background:var(--bg);border:1px solid var(--line);border-radius:10px;height:44px;overflow:hidden}
+.step button{border:0;background:var(--card2);font-size:20px;font-weight:600;color:var(--text)}
+.step button:active{background:var(--line)}
+.step input{border:0;background:transparent;text-align:center;font-size:18px;font-weight:700;width:100%;outline:none;padding:0}
+.result{margin-top:14px;background:var(--accent-soft);border-radius:12px;padding:14px;text-align:center}
+.result .v{font-size:40px;font-weight:780;color:var(--accent);line-height:1.05}
+.result .v small{font-size:17px;font-weight:650;margin-left:3px}
+.result .d{font-size:14px;color:var(--text);margin-top:4px}
+.result .d span{color:var(--muted)}
+.err{color:var(--t1);font-size:14px;font-weight:600}
+
+table.grid{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;margin-top:8px}
+.grid th{font-size:12px;color:var(--muted);font-weight:650;padding:6px 2px;text-align:center;position:sticky;top:0}
+.grid th:first-child,.grid td:first-child{text-align:left;padding-left:6px;color:var(--muted);font-weight:600;font-size:13px;white-space:nowrap}
+.grid td{text-align:center;padding:8px 2px;border-top:1px solid var(--line);font-weight:550}
+.grid td.c{cursor:pointer}
+.grid tr.selr td,.grid td.selc{background:rgba(255,255,255,.035)}
+.grid td.sel{background:var(--accent)!important;color:#140a03;font-weight:800;border-radius:7px}
+.grid th.selc{color:var(--accent)}
+.grid tr.selr td:first-child{color:var(--accent)}
+
+/* tools */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.two label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px;font-weight:600}
+.ans{margin-top:12px;display:flex;justify-content:space-between;align-items:center;background:var(--card2);border-radius:11px;padding:12px 14px}
+.ans .k{font-size:14px;color:var(--muted)}
+.ans .v{font-size:26px;font-weight:750}
+.ans .v.ok{color:var(--accent)}
+.ans .v.msg{font-size:15px;font-weight:600;color:var(--muted)}
+/* share sheet */
+.seg .share{display:grid;place-items:center;color:var(--accent);padding:0}
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;
+  padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom))}
+.sheet.on{display:flex}
+.sheet .box{background:var(--card);border-radius:20px;padding:20px;width:100%;max-width:360px;text-align:center}
+.sheet h3{margin:0 0 4px;font-size:20px}
+#qr{background:#fff;border-radius:14px;padding:16px;margin:14px 0 10px;aspect-ratio:1;display:grid;place-items:center;color:#555;font-size:14px}
+#qr svg{width:100%;height:100%;display:block}
+.url{font-size:12px;color:var(--muted);word-break:break-all;margin-bottom:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row2 .btn{padding:12px 0}
+.btn.pri{background:var(--accent);color:#140a03;border-color:var(--accent)}
+footer{color:var(--dim);font-size:12px;text-align:center;padding:6px 16px 0}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hero">
+    <div>
+      <div class="lbl">Fatigue Adjusted 1RM</div>
+      <div class="big" id="hFA">—</div>
+    </div>
+    <div class="side">
+      <span class="chip muted" id="hInt"><span class="dot"></span>Intensity —</span>
+      <span class="chip muted" id="hPlan">Next —</span>
+    </div>
+  </div>
+  <nav class="seg" id="seg">
+    <button data-t="log" class="on">Log</button>
+    <button data-t="ana">Analysis</button>
+    <button data-t="plan">Plan</button>
+    <button data-t="tools">Tools</button>
+    <button class="share" id="shareBtn" aria-label="Share with a QR code">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>
+    </button>
+  </nav>
+</header>
+
+<main>
+  <!-- ============ STEP 1: LOG ============ -->
+  <section class="tab on" id="t-log">
+    <div class="card">
+      <div class="sec"><h2>Step 1 · Warm-up sets</h2></div>
+      <div id="warmRows"></div>
+    </div>
+    <div class="card">
+      <div class="sec"><h2>Step 1 · Working sets</h2></div>
+      <div id="workRows"></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 4px 12px">
+      <p class="note" style="margin:0">Blank rows are skipped. A set counts once it has both a weight and reps.</p>
+      <button class="btn warn" id="clearBtn">Clear</button>
+    </div>
+  </section>
+
+  <!-- ============ STEP 2: ANALYSIS ============ -->
+  <section class="tab" id="t-ana">
+    <div id="anaEmpty" class="card empty">Log at least one set to see the analysis.</div>
+    <div id="anaBody">
+      <div class="card">
+        <h2>Step 2 · What the data says</h2>
+        <div class="stats" style="margin-top:10px">
+          <div class="stat"><div class="k">Highest single-set 1RM</div><div class="v" id="sC14"></div></div>
+          <div class="stat"><div class="k">Highest running FA 1RM</div><div class="v" id="sC15"></div></div>
+          <div class="stat"><div class="k">Total accumulated fatigue</div><div class="v" id="sK1"></div></div>
+          <div class="stat hl"><div class="k">FA 1RM − 2%</div><div class="v" id="sC16"></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Intensity score</h2>
+        <div class="score" style="margin-top:10px">
+          <div class="ring" id="ring"><div id="ringV">—</div></div>
+          <div>
+            <div class="tiername" id="tierName">—</div>
+            <div class="note" id="tierNote"></div>
+          </div>
+        </div>
+        <p class="note">Average of your working sets' share of the top FA 1RM. Working sets at or below 70% count as 0.</p>
+      </div>
+
+      <div class="card">
+        <h2>Set by set</h2>
+        <div id="setList" style="margin-top:6px"></div>
+        <div class="legend" id="legend"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STEP 3a: PLAN ============ -->
+  <section class="tab" id="t-plan">
+    <div class="card">
+      <h2>Step 3a · Normal day</h2>
+      <div class="ctl">
+        <div><label for="ws">Working sets</label>
+          <div class="step"><button data-s="ws" data-d="-1">−</button><input id="ws" inputmode="numeric" value="3"><button data-s="ws" data-d="1">+</button></div></div>
+        <div><label for="wr">Working reps</label>
+          <div class="step"><button data-s="wr" data-d="-1">−</button><input id="wr" inputmode="numeric" value="8"><button data-s="wr" data-d="1">+</button></div></div>
+        <div><label for="inc">Smallest jump (lb)</label>
+          <div class="step"><button data-s="inc" data-d="-1">−</button><input id="inc" inputmode="decimal" value="5"><button data-s="inc" data-d="1">+</button></div></div>
+      </div>
+      <div class="result" id="planRes"></div>
+    </div>
+
+    <div class="card">
+      <h2>Sets &amp; reps table</h2>
+      <p class="note" style="margin-top:0">Most you can lift for each set and rep scheme. Tap a cell to pick it as today's plan.</p>
+      <div id="gridWrap"></div>
+      <p class="note">Each extra set drops the weight by a set-to-set fatigue rate. The rate starts at 1.0% for singles and rises about 0.21% for each added rep, reaching about 4.9% at 20 reps.</p>
+    </div>
+  </section>
+
+  <!-- ============ 3c / 3d: TOOLS ============ -->
+  <section class="tab" id="t-tools">
+    <div class="card">
+      <h2>3c · How many sets?</h2>
+      <h3>Sets for a given reps &amp; weight</h3>
+      <div class="two">
+        <div><label for="cR">Reps per set</label><div class="field r"><input id="cR" inputmode="numeric" placeholder="e.g. 8"></div></div>
+        <div><label for="cW">Working weight</label><div class="field"><input id="cW" inputmode="decimal" placeholder="e.g. 265"><span class="u">lb</span></div></div>
+      </div>
+      <div class="ans"><span class="k">Estimated sets</span><span class="v" id="cOut">—</span></div>
+    </div>
+
+    <div class="card">
+      <h2>3d · How many reps?</h2>
+      <h3>Reps per set for a given sets &amp; weight</h3>
+      <div class="two">
+        <div><label for="dS">Working sets</label><div class="field r"><input id="dS" inputmode="numeric" placeholder="e.g. 3"></div></div>
+        <div><label for="dW">Working weight</label><div class="field"><input id="dW" inputmode="decimal" placeholder="e.g. 265"><span class="u">lb</span></div></div>
+      </div>
+      <div class="ans"><span class="k">Target reps / set</span><span class="v" id="dOut">—</span></div>
+    </div>
+    <p class="note" style="padding:0 6px">Both tools read the sets &amp; reps table, so they follow your current FA 1RM.</p>
+  </section>
+
+  <footer>Sets &amp; Reps Finder · nothing is saved, refresh to start over</footer>
+</main>
+
+<div class="sheet" id="sheet">
+  <div class="box">
+    <h3>Share Sets &amp; Reps Finder</h3>
+    <p class="note" style="margin:0">Have your friend point their iPhone camera at this code.</p>
+    <div id="qr">Loading…</div>
+    <div class="url" id="shareUrl"></div>
+    <div class="row2">
+      <button class="btn" id="copyBtn">Copy link</button>
+      <button class="btn pri" id="closeBtn">Done</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
+<script>
+(() => {
+'use strict';
+/* ---------- constants (from the workbook) ---------- */
+const BASE_FATIGUE = 0.006;              // C127 Baseline Fatigue Per Set
+const SENSITIVITY  = 2.3733333333333335; // C129 Fatigue ROI Sensitivity
+const RATE_1       = 0.01;               // H31 set-to-set fatigue rate @ 1 rep
+const RATE_STEP    = 0.002068421052631578; // H29 increase per extra rep
+const MARGIN       = 0.98;               // "FA 1RM - 2%"
+const COUNT_ABOVE  = 0.7;                // working sets must exceed 70% to score
+const TIERS = [
+  {name:'Warm Up',    size:.40, c:'var(--t0)'},
+  {name:'Needs Work', size:.15, c:'var(--t1)'},
+  {name:'Acceptable', size:.15, c:'var(--t2)'},
+  {name:'Great',      size:.15, c:'var(--t3)'},
+  {name:'Balls Out',  size:.15, c:'var(--t4)'},
+];
+const WARM = 3, WORK = 5;
+
+/* Excel ROUNDUP / ROUNDDOWN to 0 dp (guard float noise) */
+const up   = x => Math.ceil(+x.toFixed(9));
+const down = x => Math.floor(+x.toFixed(9));
+const pctOf1RM = r => (48.8 + 53.8 * Math.exp(-0.075 * r)) / 100;
+const rate = r => RATE_1 + (r - 1) * RATE_STEP;
+const num = v => { const n = parseFloat(String(v).replace(',', '.')); return isFinite(n) ? n : 0; };
+const fmt = (n, d = 0) => { if (n == null || !isFinite(n)) return '—'; const s = n.toFixed(d); return d ? s : String(Math.round(n)); };
+const fmtW = n => Number.isInteger(+n.toFixed(6)) ? String(Math.round(n)) : String(+n.toFixed(2));
+const pct = (x, d = 1) => (x * 100).toFixed(d) + '%';
+const $ = id => document.getElementById(id);
+
+/* ---------- build set rows ---------- */
+const rowsEl = [];
+function buildRows(host, start, count, prefix, cls) {
+  for (let k = 0; k < count; k++) {
+    const i = start + k;
+    const row = document.createElement('div');
+    row.className = 'setrow';
+    row.innerHTML =
+      `<span class="tag ${cls}">${prefix}${k + 1}</span>` +
+      `<div class="field"><input inputmode="decimal" placeholder="Weight" aria-label="${prefix}${k+1} weight"><span class="u">lb</span></div>` +
+      `<span class="x">×</span>` +
+      `<div class="field r"><input inputmode="numeric" placeholder="Reps" aria-label="${prefix}${k+1} reps"></div>` +
+      `<div class="rowout off"><b>—</b><span>&nbsp;</span></div>`;
+    host.appendChild(row);
+    const [w, r] = row.querySelectorAll('input');
+    rowsEl[i] = { w, r, out: row.querySelector('.rowout'), label: prefix + (k + 1), kind: cls ? 'work' : 'warm' };
+  }
+}
+buildRows($('warmRows'), 0, WARM, 'W', '');
+buildRows($('workRows'), WARM, WORK, 'S', 'w');
+
+/* ---------- core math ---------- */
+function splitTiers(o) {
+  let carry = o; const out = [];
+  for (const t of TIERS) { const f = Math.min(carry, t.size); out.push(Math.max(f, 0)); carry = f === t.size ? carry - t.size : 0; }
+  return out;
+}
+function tierOf(score) {
+  let edge = 0;
+  for (let i = 0; i < TIERS.length; i++) { edge += TIERS[i].size; if (score <= edge + 1e-12) return i; }
+  return TIERS.length - 1;
+}
+function buildTable(fa) {
+  // T[r-1][s-1], r = 1..20 reps, s = 1..5 sets
+  const T = [];
+  for (let r = 1; r <= 20; r++) {
+    const row = [r === 1 ? fa : up(fa * pctOf1RM(r))];
+    for (let s = 2; s <= 5; s++) row.push(up(row[s - 2] * (1 - rate(r))));
+    T.push(row);
+  }
+  return T;
+}
+function compute() {
+  const sets = rowsEl.map((e, i) => ({ i, label: e.label, kind: e.kind, w: num(e.w.value), r: num(e.r.value) }));
+  const done = sets.filter(s => s.w > 0 && s.r > 0);
+  if (!done.length) return { sets, done };
+  done.forEach(s => s.e = up(100 * s.w / (100 * pctOf1RM(s.r))));                 // E: single-set 1RM
+  const c14 = Math.max(...done.map(s => s.e));                                    // C14
+  let g = 1;
+  done.forEach(s => {
+    s.f = BASE_FATIGUE * Math.pow(s.w / c14, SENSITIVITY) * s.r;                  // F: single-set fatigue
+    g *= (1 - s.f); s.g = g;                                                      // G: max effort remaining
+    s.h = s.e / g;                                                                // H: running FA 1RM
+  });
+  const k1 = 1 - g;                                                               // K1
+  const c15 = Math.max(...done.map(s => s.h));                                    // C15
+  const c16 = down(Math.min(c14 / (1 - k1), c15) * MARGIN);                       // C16
+  done.forEach(s => { s.o = s.h / c15; s.tiers = splitTiers(s.o); });
+  const work = done.filter(s => s.kind === 'work');
+  const scored = work.map(s => s.o > COUNT_ABOVE ? s.o : 0);
+  const intensity = work.length ? scored.reduce((a, b) => a + b, 0) / work.length : null; // N13
+  const above = work.filter(s => s.o > COUNT_ABOVE).length;
+  return { sets, done, c14, c15, c16, k1, intensity, above, nWork: work.length, T: buildTable(c16) };
+}
+
+/* ---------- plan inputs ---------- */
+const plan = { ws: $('ws'), wr: $('wr'), inc: $('inc') };
+const LIMITS = { ws: [1, 5, 1], wr: [1, 20, 1], inc: [0.5, 100, 2.5] };
+document.querySelectorAll('.step button').forEach(b => b.addEventListener('click', () => {
+  const k = b.dataset.s, [lo, hi, st] = LIMITS[k], d = +b.dataset.d;
+  let v = num(plan[k].value);
+  if (k === 'inc') { // step plate jumps through common sizes
+    const opts = [1, 1.25, 2.5, 5, 10];
+    const next = d > 0 ? opts.find(o => o > v + 1e-9) : [...opts].reverse().find(o => o < v - 1e-9);
+    if (next != null) v = next;
+  } else v = Math.max(lo, Math.min(hi, Math.round(v) + d));
+  plan[k].value = v; render();
+}));
+
+/* ---------- render ---------- */
+let R = null;
+function render() {
+  R = compute();
+  const has = R.done.length > 0;
+
+  // per-row quick output
+  rowsEl.forEach((e, i) => {
+    const s = R.done.find(d => d.i === i);
+    const partial = !s && (num(e.w.value) > 0 || num(e.r.value) > 0);
+    e.out.className = 'rowout' + (s ? '' : ' off');
+    e.out.innerHTML = s ? `<b><small>FA</small> ${fmt(s.h)}</b><span>1RM ${s.e}</span>`
+                        : `<b>${partial ? 'needs ' + (num(e.w.value) > 0 ? 'reps' : 'weight') : '—'}</b><span>&nbsp;</span>`;
+  });
+
+  // header
+  $('hFA').innerHTML = has ? `${R.c16}<small>lb</small>` : '—';
+  const hi = $('hInt');
+  if (has && R.intensity != null) {
+    const t = tierOf(R.intensity);
+    hi.className = 'chip'; hi.innerHTML = `<span class="dot" style="background:${TIERS[t].c}"></span>${pct(R.intensity, 0)} · ${TIERS[t].name}`;
+  } else { hi.className = 'chip muted'; hi.innerHTML = `<span class="dot"></span>Intensity —`; }
+
+  renderAnalysis(has);
+  renderPlan(has);
+  renderTools(has);
+}
+
+function renderAnalysis(has) {
+  $('anaEmpty').style.display = has ? 'none' : '';
+  $('anaBody').style.display = has ? '' : 'none';
+  if (!has) return;
+  $('sC14').innerHTML = `${R.c14}<small>lb</small>`;
+  $('sC15').innerHTML = `${fmt(R.c15, 1)}<small>lb</small>`;
+  $('sK1').textContent = pct(R.k1, 2);
+  $('sC16').innerHTML = `${R.c16}<small>lb</small>`;
+
+  const ring = $('ring');
+  if (R.intensity == null) {
+    ring.style.setProperty('--p', 0); ring.style.setProperty('--c', 'var(--dim)');
+    $('ringV').textContent = '—'; $('tierName').textContent = 'No working sets';
+    $('tierNote').textContent = 'Log at least one working set (S1–S5) to get a score.';
+  } else {
+    const t = tierOf(R.intensity);
+    ring.style.setProperty('--p', (R.intensity * 100).toFixed(1));
+    ring.style.setProperty('--c', TIERS[t].c);
+    $('ringV').textContent = pct(R.intensity, 0);
+    $('tierName').textContent = TIERS[t].name; $('tierName').style.color = TIERS[t].c;
+    $('tierNote').textContent = `${R.above} of ${R.nWork} working set${R.nWork === 1 ? '' : 's'} above 70% of your top FA 1RM`;
+  }
+
+  let edge = 0; const ticks = TIERS.slice(0, -1).map(t => (edge += t.size) * 100);
+  $('setList').innerHTML = R.done.map(s => `
+    <div class="srow">
+      <div class="top"><b><span class="tag ${s.kind === 'work' ? 'w' : ''}" style="display:inline-block;width:30px;margin-right:6px">${s.label}</span>${fmtW(s.w)} × ${s.r}</b>
+        <span class="fa">${fmt(s.h)} <span style="color:var(--muted);font-weight:500;font-size:12px">FA 1RM</span></span></div>
+      <div class="sub">1RM ${s.e} · fatigue ${pct(s.f, 2)} · effort left ${pct(s.g, 1)} · ${pct(s.o, 1)} of top</div>
+      <div class="bar">${s.tiers.map((f, j) => `<span style="width:${(f * 100).toFixed(2)}%;background:${TIERS[j].c}"></span>`).join('')}
+        ${ticks.map(p => `<i class="tick" style="left:${p}%"></i>`).join('')}</div>
+    </div>`).join('');
+  $('legend').innerHTML = TIERS.map((t, j) => {
+    const lo = TIERS.slice(0, j).reduce((a, b) => a + b.size, 0);
+    return `<span><i style="background:${t.c}"></i>${t.name} ${Math.round(lo * 100)}–${Math.round((lo + t.size) * 100)}%</span>`;
+  }).join('');
+}
+
+function planVals() {
+  const ws = Math.round(num(plan.ws.value)), wr = Math.round(num(plan.wr.value)), inc = num(plan.inc.value);
+  return { ws, wr, inc };
+}
+function renderPlan(has) {
+  const { ws, wr, inc } = planVals();
+  const res = $('planRes'), hp = $('hPlan');
+  let err = '';
+  if (ws < 1 || ws > 5) err = 'Working sets must be 1–5';
+  else if (wr < 1 || wr > 20) err = 'Working reps must be 1–20';
+  else if (!(inc > 0)) err = 'Smallest jump must be more than 0';
+
+  if (!has) {
+    res.innerHTML = `<div class="d"><span>Log your sets to get today's working weight.</span></div>`;
+    $('gridWrap').innerHTML = `<div class="empty">The table fills in once you've logged a set.</div>`;
+    hp.className = 'chip muted'; hp.textContent = 'Next —';
+    return;
+  }
+  if (err) {
+    res.innerHTML = `<div class="err">${err}</div>`;
+    hp.className = 'chip muted'; hp.textContent = 'Next —';
+  } else {
+    const exact = R.T[wr - 1][ws - 1];
+    const w = down(exact / inc) * inc;
+    res.innerHTML = `<div class="v">${fmtW(w)}<small>lb</small></div>
+      <div class="d">${ws} set${ws > 1 ? 's' : ''} × ${wr} rep${wr > 1 ? 's' : ''} <span>· rounded down to nearest ${fmtW(inc)} lb (exact ${exact})</span></div>`;
+    hp.className = 'chip'; hp.innerHTML = `Next ${ws}×${wr} @ <b style="color:var(--accent);margin-left:3px">${fmtW(w)}</b>`;
+  }
+  let h = `<table class="grid"><thead><tr><th>Reps</th>${[1,2,3,4,5].map(s => `<th class="${s === ws ? 'selc' : ''}">${s} Set${s > 1 ? 's' : ''}</th>`).join('')}</tr></thead><tbody>`;
+  R.T.forEach((row, ri) => {
+    const r = ri + 1;
+    h += `<tr class="${r === wr ? 'selr' : ''}"><td>${r} Rep${r > 1 ? 's' : ''}</td>` +
+      row.map((v, si) => `<td class="c${si + 1 === ws ? ' selc' : ''}${si + 1 === ws && r === wr ? ' sel' : ''}" data-r="${r}" data-s="${si + 1}">${v}</td>`).join('') + `</tr>`;
+  });
+  $('gridWrap').innerHTML = h + '</tbody></table>';
+}
+$('gridWrap').addEventListener('click', e => {
+  const td = e.target.closest('td.c'); if (!td) return;
+  plan.ws.value = td.dataset.s; plan.wr.value = td.dataset.r; render();
+});
+
+function renderTools(has) {
+  const cOut = $('cOut'), dOut = $('dOut');
+  const set = (el, txt, cls) => { el.textContent = txt; el.className = 'v ' + (cls || ''); };
+  // 3c — estimated sets for [reps & weight]
+  const cR = $('cR').value.trim(), cW = $('cW').value.trim();
+  if (!has || !cR || !cW) set(cOut, '—');
+  else {
+    const r = Math.round(num(cR)), w = num(cW);
+    if (r < 1 || r > 20) set(cOut, 'Reps must be 1–20', 'msg');
+    else {
+      const row = R.T[r - 1], n = row.filter(v => v >= w).length;
+      if (n < 5) set(cOut, n === 0 ? '0 · too heavy' : String(n), n ? 'ok' : 'msg');
+      else set(cOut, up(row[4] * (1 - rate(r))) >= w ? 'More than 5' : '5', 'ok');
+    }
+  }
+  // 3d — target reps for [sets & weight]
+  const dS = $('dS').value.trim(), dW = $('dW').value.trim();
+  if (!has || !dS || !dW) set(dOut, '—');
+  else {
+    const s = Math.round(num(dS)), w = num(dW);
+    if (s < 1 || s > 5) set(dOut, 'Sets must be 1–5', 'msg');
+    else {
+      const n = R.T.filter(row => row[s - 1] >= w).length;
+      if (n < 20) set(dOut, n === 0 ? '0 · too heavy' : String(n), n ? 'ok' : 'msg');
+      else {
+        const r21 = up(R.c16 * pctOf1RM(21) * Math.pow(1 - (rate(20) + RATE_STEP), s - 1));
+        set(dOut, r21 >= w ? 'More than 20' : '20', 'ok');
+      }
+    }
+  }
+}
+
+/* ---------- events ---------- */
+document.addEventListener('input', e => { if (e.target.matches('input')) render(); });
+document.querySelectorAll('input').forEach(i => i.addEventListener('focus', () => setTimeout(() => i.select && i.select(), 0)));
+$('seg').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (!b.dataset.t) return;
+  document.querySelectorAll('#seg button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.id === 't-' + b.dataset.t));
+  document.activeElement && document.activeElement.blur && document.activeElement.blur();
+  window.scrollTo(0, 0);
+});
+let armed = null;
+$('clearBtn').addEventListener('click', e => {
+  const b = e.currentTarget;
+  if (!armed) { b.textContent = 'Tap to confirm'; armed = setTimeout(() => { armed = null; b.textContent = 'Clear'; }, 2500); return; }
+  clearTimeout(armed); armed = null; b.textContent = 'Clear';
+  rowsEl.forEach(r => { r.w.value = ''; r.r.value = ''; });
+  render();
+});
+
+/* ---------- share / QR ---------- */
+const pageUrl = location.origin + location.pathname;
+$('shareBtn').addEventListener('click', () => {
+  $('shareUrl').textContent = pageUrl;
+  const box = $('qr');
+  if (window.qrcode) {
+    const q = qrcode(0, 'M'); q.addData(pageUrl); q.make();
+    box.innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+  } else box.textContent = 'Couldn\'t load the QR code. Check your connection, or use Copy link.';
+  $('sheet').classList.add('on');
+});
+$('closeBtn').addEventListener('click', () => $('sheet').classList.remove('on'));
+$('sheet').addEventListener('click', e => { if (e.target.id === 'sheet') $('sheet').classList.remove('on'); });
+$('copyBtn').addEventListener('click', async e => {
+  const b = e.currentTarget;
+  try { await navigator.clipboard.writeText(pageUrl); b.textContent = 'Copied!'; }
+  catch { b.textContent = 'Copy failed'; }
+  setTimeout(() => b.textContent = 'Copy link', 1500);
+});
+
+render();
+window.__calc = () => R; // for testing
+})();
+</script>
+</body>
+</html>
