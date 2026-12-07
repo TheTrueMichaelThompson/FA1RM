@@ -6,115 +6,101 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="My Apps">
+<meta name="apple-mobile-web-app-title" content="Sets &amp; Reps">
 <meta name="theme-color" content="#0a0b0d">
 <meta name="color-scheme" content="dark">
-<title>My Apps</title>
+<title>Sets &amp; Reps Finder</title>
 <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACcklEQVR4Xu3cTU7jMACA0YJYTcVduOGIG3KZ2bPoBomm46/pjxO9t8WoTut+sRI1L3+O7wc459XbwhKLA4uDTjlQDjrlQDnolAPloFMOlINOOVAOOuVAOeiUA+WgUw6Ug045UA465UA56JQD5aBTDpSDTjlQDjrlQDnolAPloFMOlINOOVAOOuVAOeiUA+Wge+v/MoV/fz9+z+P4+fXcyc05q6u9bO7x1mc/gJ+eskTmnNVK9hzsZc/x3y/o4TA05rbmnNV6ysFeysEjKQfKQaccKAedcqAcdMrBorluvO3sxtUFmzjSWRbHhSvQpz895XbaPWzoSJ1WmHtDutcbV79t60iVg7nLwZyUA+WgUw6Ug045UA465UA56JQD5aBTDpSDTjlQDjrlQDnolAPloFMOlINOOVAOOuVAOeiUg0V3fLz1yO9CuYk7PYJAObDnoFMOlINOOVAOOuVAOejueBFs3ODlsuPn1/jI8Vdfb3xW4yPXz2o9pxWcVuiUA+WgUw6Ug045UA465UA56JQD5aBTDpSDTjlQDjrlQDnolAPloFMOlINOOVAOOuVAOeiUg7nLMfK8s5Ex8xs5ipExj6EcLHqb5L05fV3O/gh9nm/STWzoSGdZHCc7WwcXbOJInVaYe0PKnJQD5aBTDpSDTjlQDjrlYC/lGLmwODLmtkZecWTMbJSDRVM83voKc96im3NWV9vq4uABnFbYy4aUR1IOlINOOVAOOuVAOeiUA+WgUw6Ug045UA465UA56JQD5aBTDpSDTjlQDjrlQDnolAPloFMOlINOOVAOOuVAOeiUA+WgUw6Ug045UA465UA56L4B9yNV8RbXqaQAAAAASUVORK5CYII=">
 <style>
-:root{--bg:#0a0b0d;--card:#14161a;--card2:#1b1e24;--line:#272b33;--text:#eceef1;--muted:#8a919c;--dim:#5d636d;
-  --accent:#ff8a3d;--accent-soft:rgba(255,138,61,.14)}
+:root{
+  --bg:#0a0b0d; --card:#14161a; --card2:#1b1e24; --line:#272b33; --text:#eceef1; --muted:#8a919c; --dim:#5d636d;
+  --accent:#ff8a3d; --accent-soft:rgba(255,138,61,.14);
+  --t0:#5b6676; --t1:#e5484d; --t2:#e8c245; --t3:#3fb950; --t4:#b07cff;
+  --r:14px;
+}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--text)}
-body{font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%;
-  padding:calc(18px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-.wrap{max-width:900px;margin:0 auto}
-header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:6px 4px 18px}
-.lbl{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
-h1{font-size:34px;font-weight:750;letter-spacing:-.02em;margin:2px 0 0;line-height:1.05}
-.qrbtn{flex:none;width:44px;height:44px;border-radius:12px;border:0;background:var(--card);color:var(--accent);display:grid;place-items:center}
-.grid{display:grid;grid-template-columns:1fr;gap:10px}
-@media (min-width:640px){.grid{grid-template-columns:1fr 1fr}}
-.app{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:16px;padding:14px;color:inherit;text-decoration:none;min-height:76px}
-.app:active{background:var(--card2)}
-.ico{flex:none;width:48px;height:48px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center;font-size:24px}
-.txt{flex:1;min-width:0}
-.name{font-size:17px;font-weight:700}
-.desc{font-size:13px;color:var(--muted);margin-top:2px}
-.chev{flex:none;color:var(--dim);font-size:22px}
-.count{font-size:13px;color:var(--muted);margin:18px 4px 0;text-align:center}
-.sheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:20px}
-.sheet.on{display:flex}
-.box{background:var(--card);border-radius:20px;padding:20px;width:100%;max-width:360px;text-align:center}
-.box h3{margin:0 0 4px;font-size:20px}
-.note{font-size:13px;color:var(--muted);margin:0}
-#qr{background:#fff;border-radius:14px;padding:16px;margin:14px 0 10px;aspect-ratio:1;display:grid;place-items:center;color:#555;font-size:14px}
-#qr svg{width:100%;height:100%;display:block}
-.url{font-size:12px;color:var(--muted);word-break:break-all;margin-bottom:14px}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.btn{border:1px solid var(--line);background:var(--card2);border-radius:10px;padding:12px 0;font:inherit;font-size:14px;font-weight:600;color:var(--text)}
-.btn.pri{background:var(--accent);color:#140a03;border-color:var(--accent)}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <header>
-    <div>
-      <div class="lbl">Vibe-coded projects</div>
-      <h1>My Apps</h1>
-    </div>
-    <button class="qrbtn" id="shareBtn" aria-label="Share this page with a QR code">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>
-    </button>
-  </header>
-  <div class="grid" id="list"></div>
-  <p class="count" id="count"></p>
-</div>
+body{font:16px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
+  font-variant-numeric:tabular-nums;padding-bottom:calc(28px + env(safe-area-inset-bottom));
+  -webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}
 
-<div class="sheet" id="sheet">
-  <div class="box">
-    <h3>Share My Apps</h3>
-    <p class="note">Point an iPhone camera at this code to open the list.</p>
-    <div id="qr">Loading…</div>
-    <div class="url" id="shareUrl"></div>
-    <div class="row2">
-      <button class="btn" id="copyBtn">Copy link</button>
-      <button class="btn pri" id="closeBtn">Done</button>
-    </div>
-  </div>
-</div>
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:10;background:rgba(10,11,13,.92);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  padding:calc(10px + env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid var(--line)}
+.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:10px}
+.hero .lbl{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.hero .big{font-size:40px;font-weight:750;letter-spacing:-.02em;line-height:1}
+.hero .big small{font-size:16px;font-weight:600;color:var(--muted);margin-left:3px;letter-spacing:0}
+.hero .side{text-align:right;display:flex;flex-direction:column;gap:5px;align-items:flex-end}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;
+  padding:4px 9px;border-radius:999px;background:var(--card2);color:var(--text);white-space:nowrap}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:var(--dim)}
+.chip.muted{color:var(--muted)}
+.seg{display:grid;grid-template-columns:repeat(4,1fr) 40px;background:var(--card);border-radius:11px;padding:3px;gap:3px}
+.seg button{border:0;background:transparent;padding:8px 0;border-radius:8px;font-size:14px;font-weight:600;color:var(--muted)}
+.seg button.on{background:var(--card2);color:var(--text);box-shadow:0 1px 0 rgba(255,255,255,.04) inset}
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
-<script>
-/* =====================================================================
-   YOUR APPS — this is the only part you need to edit.
-   One line per app. "repo" is the repository's exact name on GitHub.
-   To add an app, copy a line, paste it below, and change the text.
-   ===================================================================== */
-const APPS = [
-  { name: "Sets & Reps Finder", repo: "sets-reps", icon: "🏋️", desc: "Fatigue Adjusted 1RM and working weights" },
-  // { name: "My Next App", repo: "my-next-app", icon: "✨", desc: "What it does" },
-];
-/* ===================================================================== */
+/* ---------- layout ---------- */
+main{padding:14px 12px 0;max-width:560px;margin:0 auto}
+.tab{display:none}.tab.on{display:block}
+.card{background:var(--card);border-radius:var(--r);padding:14px;margin-bottom:12px}
+.card h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 4px;font-weight:650}
+.card h3{font-size:19px;margin:0 0 4px;font-weight:700}
+.note{font-size:13px;color:var(--muted);margin:6px 0 0}
+.empty{color:var(--muted);font-size:15px;text-align:center;padding:22px 8px}
 
-(() => {
-  const $ = id => document.getElementById(id);
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  $('list').innerHTML = APPS.map(a => `
-    <a class="app" href="/${encodeURIComponent(a.repo)}/">
-      <span class="ico">${esc(a.icon || '•')}</span>
-      <span class="txt"><span class="name">${esc(a.name)}</span>${a.desc ? `<div class="desc">${esc(a.desc)}</div>` : ''}</span>
-      <span class="chev">›</span>
-    </a>`).join('');
-  $('count').textContent = `${APPS.length} app${APPS.length === 1 ? '' : 's'}`;
+/* ---------- set rows ---------- */
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:2px 2px 8px}
+.sec h2{margin:0}
+.setrow{display:grid;grid-template-columns:34px 1fr 14px 74px 92px;align-items:center;gap:8px;
+  padding:8px 0;border-top:1px solid var(--line)}
+.setrow:first-of-type{border-top:0}
+.tag{font-size:13px;font-weight:700;color:var(--muted);text-align:center;background:var(--card2);border-radius:7px;padding:5px 0}
+.tag.w{color:var(--accent);background:var(--accent-soft)}
+.x{color:var(--dim);text-align:center;font-size:15px}
+.field{position:relative}
+.field input{width:100%;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);
+  padding:0 34px 0 12px;font-size:18px;font-weight:600;outline:none;-webkit-appearance:none;appearance:none}
+.field.r input{padding-right:12px}
+.field input:focus{border-color:var(--accent)}
+.field .u{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--dim);pointer-events:none}
+.field.r .u{display:none}
+.rowout{text-align:right;line-height:1.15}
+.rowout b{display:block;font-size:16px}
+.rowout b small{font-size:11px;color:var(--muted);font-weight:600}
+.rowout span{font-size:12px;color:var(--muted)}
+.rowout.off b{color:var(--dim);font-weight:500}
+.btn{border:1px solid var(--line);background:var(--card2);border-radius:10px;padding:9px 14px;font-size:14px;font-weight:600}
+.btn.warn{color:var(--t1);border-color:rgba(229,72,77,.5)}
 
-  const pageUrl = location.origin + location.pathname;
-  $('shareBtn').addEventListener('click', () => {
-    $('shareUrl').textContent = pageUrl;
-    if (window.qrcode) {
-      const q = qrcode(0, 'M'); q.addData(pageUrl); q.make();
-      $('qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
-    } else $('qr').textContent = "Couldn't load the QR code. Check your connection, or use Copy link.";
-    $('sheet').classList.add('on');
-  });
-  $('closeBtn').addEventListener('click', () => $('sheet').classList.remove('on'));
-  $('sheet').addEventListener('click', e => { if (e.target.id === 'sheet') $('sheet').classList.remove('on'); });
-  $('copyBtn').addEventListener('click', async e => {
-    const b = e.currentTarget;
-    try { await navigator.clipboard.writeText(pageUrl); b.textContent = 'Copied!'; } catch { b.textContent = 'Copy failed'; }
-    setTimeout(() => b.textContent = 'Copy link', 1500);
-  });
-})();
-</script>
-</body>
-</html>
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{background:var(--card2);border-radius:11px;padding:10px 12px}
+.stat .k{font-size:12px;color:var(--muted)}
+.stat .v{font-size:22px;font-weight:700;margin-top:2px}
+.stat .v small{font-size:13px;color:var(--muted);font-weight:600;margin-left:2px}
+.stat.hl{background:var(--accent-soft)} .stat.hl .v{color:var(--accent)}
+
+.score{display:flex;align-items:center;gap:14px}
+.ring{--p:0;--c:var(--dim);width:92px;height:92px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:conic-gradient(var(--c) calc(var(--p)*1%),var(--card2) 0)}
+.ring>div{width:74px;height:74px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:22px;font-weight:750}
+.tiername{font-size:22px;font-weight:750}
+
+/* tier bars */
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.srow{padding:10px 0;border-top:1px solid var(--line)}
+.srow:first-of-type{border-top:0}
+.srow .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.srow .top b{font-size:15px}
+.srow .top .fa{font-size:15px;font-weight:700}
+.srow .sub{font-size:12px;color:var(--muted);margin:3px 0 7px}
+.bar{position:relative;display:flex;height:10px;border-radius:5px;background:var(--card2);overflow:hidden}
+.bar span{height:100%}
+.bar .tick{position:absolute;top:0;bottom:0;width:1px;background:rgba(10,11,13,.9)}
+
+/* ---------- plan ---------- */
+.ctl
