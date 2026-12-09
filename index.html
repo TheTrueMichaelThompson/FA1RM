@@ -251,7 +251,7 @@ footer{color:var(--dim);font-size:12px;text-align:center;padding:6px 16px 0}
             <div class="note" id="tierNote"></div>
           </div>
         </div>
-        <p class="note">Average of your working sets' share of the top FA 1RM. Working sets at or below 70% count as 0.</p>
+        <p class="note">Average of your logged working sets' share of the top FA 1RM.</p>
       </div>
 
       <div class="card">
@@ -422,8 +422,7 @@ function compute() {
   const c16 = down(Math.min(c14 / (1 - k1), c15) * MARGIN);                       // C16
   done.forEach(s => { s.o = s.h / c15; s.tiers = splitTiers(s.o); });
   const work = done.filter(s => s.kind === 'work');
-  const scored = work.map(s => s.o > COUNT_ABOVE ? s.o : 0);
-  const intensity = work.length ? scored.reduce((a, b) => a + b, 0) / work.length : null; // N13
+  const intensity = work.length ? work.reduce((a, s) => a + s.o, 0) / work.length : null; // average of logged working sets
   const above = work.filter(s => s.o > COUNT_ABOVE).length;
   return { sets, done, c14, c15, c16, k1, intensity, above, nWork: work.length, T: buildTable(c16) };
 }
